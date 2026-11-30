@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C - Dashboard - Accountable</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  .shell { max-width: 1440px; margin: 0 auto; padding: 16px 32px 32px; }
+  .topnav { display: flex; align-items: center; gap: 24px; padding: 10px 12px 10px 18px; margin-bottom: 28px; }
+  .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .logo { width: 26px; height: 26px; border-radius: 7px; background: var(--sea-green); display: grid; place-items: center; font-weight: 700; color: var(--midnight); font-size: 14px; }
+  .nav { display: flex; gap: 4px; }
+  .nav-item { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; color: var(--ink-muted); font-weight: 500; }
+  .nav-item.active { background: var(--midnight); color: #FFFFFF; font-weight: 600; }
+  .nav-right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .nav-right .search-box { background: var(--bg); box-shadow: none; min-width: 240px; }
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+  .greeting { font-family: var(--serif); font-size: 40px; line-height: 1.05; margin: 0; }
+  .greeting em { color: var(--sea-green-text); }
+  .intro .muted { margin-top: 6px; }
+  .layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .card { padding: 22px; }
+  .card h2 { font-size: 16px; font-weight: 600; margin: 0; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 4px 0 18px; }
+  .kpi { background: var(--bg); border-radius: 10px; padding: 14px 16px; }
+  .kpi-label { color: var(--ink-muted); font-size: 13px; }
+  .kpi-value { font-family: var(--mono); font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .kpi-note { font-size: 12px; color: var(--ink-muted); }
+  .down { color: var(--raspberry-text); font-weight: 600; }
+  .funnel { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .funnel-step { display: grid; grid-template-columns: 1fr; justify-items: center; }
+  .funnel-bar { height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; padding: 0 12px; white-space: nowrap; }
+  .funnel-bar .mono { font-weight: 600; }
+  .funnel-caption { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+  .funnel-total { margin-top: 18px; display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+  .bottom { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+  .legend { display: flex; gap: 14px; color: var(--ink-muted); font-size: 13px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .group-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); margin: 14px 0 4px; }
+  .group-label.overdue { color: var(--raspberry-text); }
+  .task { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: start; padding: 8px 0; }
+  .task-link { color: var(--cerulean-text); font-size: 13px; }
+  .task-date { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); }
+  .task.overdue { background: rgba(239, 71, 111, .07); margin: 0 -10px; padding: 8px 10px; border-radius: 8px; }
+  .task.overdue .task-date { color: var(--raspberry-text); font-weight: 600; }
+  .feed { position: relative; margin-top: 8px; }
+  .feed-item { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 8px 0; }
+  .feed-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--bg); color: var(--ink-muted); display: grid; place-items: center; }
+  .feed-dot.stage { background: var(--sea-green); color: var(--midnight); }
+  .feed-meta { font-size: 12px; color: var(--ink-muted); }
+  .feed-meta a { color: var(--cerulean-text); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="panel topnav">
+    <div class="wordmark"><span class="logo">A</span>Accountable</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="nav-right"><div class="search-box" id="search"></div><a class="button button-primary" href="#">+ Add deal</a></div>
+  </header>
+
+  <div class="intro">
+    <div>
+      <h1 class="greeting">Good morning. <em>$296,450</em> won so far this month.</h1>
+      <div class="muted" id="today"></div>
+    </div>
+  </div>
+
+  <section class="layout">
+    <div class="panel card">
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-label">Open pipeline</div><div class="kpi-value" id="k-open"></div><div class="kpi-note" id="k-count"></div></div>
+        <div class="kpi"><div class="kpi-label">Expected revenue</div><div class="kpi-value" id="k-expected"></div><div class="kpi-note">Value times probability</div></div>
+        <div class="kpi"><div class="kpi-label">Won this month</div><div class="kpi-value">$296,450</div><div class="kpi-note"><span class="down">-5.2%</span> on October</div></div>
+        <div class="kpi"><div class="kpi-label">Deals won this month</div><div class="kpi-value">9</div><div class="kpi-note">10 in October</div></div>
+      </div>
+      <div class="card-head"><h2>Revenue won per month</h2><span class="muted">Last 12 months, USD</span></div>
+      <div id="line"></div>
+    </div>
+    <div class="panel card">
+      <div class="card-head"><h2>Sales funnel</h2><span class="muted">Value at each stage</span></div>
+      <div class="funnel" id="funnel"></div>
+      <div class="funnel-total"><span class="muted">Won, last 90 days</span><span><b class="mono">$883,850</b> <span class="muted">from 27 deals</span></span></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel card">
+      <div class="card-head"><h2>Deals won and lost</h2>
+        <div class="legend"><span><i style="background:#06D6A0"></i>Won</span><span><i style="background:#B5C5CA"></i>Lost</span></div>
+      </div>
+      <div id="bars"></div>
+    </div>
+    <div class="panel card">
+      <div class="card-head"><h2>Follow-ups</h2><a class="muted" href="#">See all</a></div>
+      <div id="tasks"></div>
+    </div>
+    <div class="panel card">
+      <div class="card-head"><h2>Recent activity</h2><span class="muted">Latest 10</span></div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </section>
+</div>
+<script src="shared/mockup.js"></script>
+<script>
+  renderNav(document.getElementById("nav"), "dashboard");
+  document.getElementById("search").innerHTML = icon("search", 16) + "Search";
+  document.getElementById("today").textContent = MOCK.today;
+  document.getElementById("k-open").textContent = formatMoney(MOCK.openValue);
+  document.getElementById("k-count").textContent = MOCK.openCount + " open deals";
+  document.getElementById("k-expected").textContent = formatMoney(MOCK.openExpected);
+
+  const text = { New: "#073B4C", Qualified: "#073B4C", Proposal: "#073B4C", Negotiation: "#FFFFFF" };
+  const maxValue = Math.max(...MOCK.openStages.map((s) => s.value));
+  document.getElementById("funnel").innerHTML = MOCK.openStages.map((s) => `
+    <div class="funnel-step">
+      <div class="funnel-bar" style="width:${Math.max(48, (s.value / maxValue) * 100)}%;background:${STAGE_COLORS[s.stage]};color:${text[s.stage]}">${s.stage} <span class="mono">${formatMoney(s.value)}</span></div>
+      <div class="funnel-caption">${s.count} deals · ${s.probability}% · exp. ${formatMoney((s.value * s.probability) / 100)}</div>
+    </div>`).join("");
+
+  const groups = [["Overdue", "Overdue"], ["Today", "Due today"], ["Upcoming", "Next 7 days"]];
+  document.getElementById("tasks").innerHTML = groups.map(([key, label]) => {
+    const items = MOCK.followUps.filter((f) => f.group === key);
+    return `<div class="group-label ${key === "Overdue" ? "overdue" : ""}"><span>${label}</span><span class="mono">${items.length}</span></div>` +
+      items.slice(0, key === "Overdue" ? 2 : 1).map((f) => `
+      <div class="task ${key === "Overdue" ? "overdue" : ""}">
+        <span class="checkbox" style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #B5C5CA"></span>
+        <div><div style="font-weight:500">${f.text}</div><div class="task-link">${f.link}</div></div>
+        <span class="task-date">${f.date}</span>
+      </div>`).join("");
+  }).join("");
+
+  document.getElementById("feed").innerHTML = MOCK.activity.slice(0, 5).map((a) => `
+    <div class="feed-item">
+      <span class="feed-dot ${a.type === "stage" ? "stage" : ""}">${icon(a.type, 12)}</span>
+      <div><div style="font-size:13px">${a.text}</div><div class="feed-meta"><a href="#">${a.link}</a><br><span class="mono">${a.time}</span></div></div>
+    </div>`).join("");
+
+  renderLineChart(document.getElementById("line"), { height: 250 });
+  renderBarChart(document.getElementById("bars"), { height: 300 });
+</script>
+</body>
+</html>
