@@ -12,7 +12,7 @@
     "preseed": "node scripts/check_prerequisites.mjs",
     "seed": "uv run python backend/seed.py",
     "pretest": "node scripts/check_prerequisites.mjs",
-    "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
+    "test": "node scripts/run_tests.mjs",
     "test:backend": "uv run pytest",
     "test:frontend": "npm run test -w frontend",
     "test:e2e": "playwright test"

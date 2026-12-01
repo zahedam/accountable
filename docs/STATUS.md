@@ -39,6 +39,7 @@ Other commands:
 - 2026-12-01: Phase 5 done. Pipeline board with dnd-kit: drag between and within columns (cards stay where dropped), keyboard moves (left and right jump columns), optimistic totals with rollback and a message on failure, Add deal per column, Show all closed, a card search. A column draws 40 cards, then "Show 40 more": on the large dataset, drawing all ~3,700 draggable cards made the board load in 4.5 s and a drop take 2.9 s; now about 1 s and 0.3 s.
 - 2026-12-01: Phase 6 done. Dashboard as mockup A: stat cards, revenue line chart, won and lost bar chart, pipeline bars, follow-ups with Mark done, recent activity. Brand colors fail some general chart contrast checks, so stage names, legends, tooltips and screen-reader tables carry the meaning too; Lost uses the grey `#8FA5AC`, which passes colorblind separation from Sea Green.
 - 2026-12-01: Phase 7, automated part done. `npm test`: 81 backend, 41 frontend and 26 end-to-end tests pass, twice in a row. Two bugs found and fixed on the way: the sample data's stage history could be out of order, and an activity logged straight after a stage change sorted below it.
+- 2026-12-01: `npm test` now runs all three suites even when one fails, prints a pass or fail summary, and exits non-zero if any test failed (checked with a deliberately failing backend and frontend test). Documented in `AGENTS.md` under Testing.
 
 ## Differences from docs/plan.md
 
