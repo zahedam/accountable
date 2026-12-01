@@ -298,21 +298,196 @@ Six columns, horizontally scrollable when the window is narrow. Each column is a
 
 Plain labels: "Add deal", "Log activity", "Mark done", "Delete". No exclamation marks. Empty states say what's missing and what to do. Errors say what went wrong and how to fix it ("Enter a deal name").
 
-### Testing
+## Order of work
 
-- **Backend (pytest)**: stage-change rules (probability reset, manual probability kept, stage-change entry, contact to customer), delete rules, late deal calculation, expected revenue, dashboard figures against a known fixture, list search, sort and pagination, position midpoint and renumbering.
-- **Frontend (Vitest)**: money and date formatting, column total calculation, optimistic pipeline move and rollback, form validation.
-- **End-to-end (Playwright, Chrome)**: one test per success criterion where it can be automated: start on dashboard with data; CRUD with search and sort on each table, persisting through reload; delete dialogs and linked-record outcomes; status filter; drag to another column and within a column, reload, check order, stage, probability and totals; add deal in a column; log activity on a deal and see it on the contact; follow-up appears on and leaves the dashboard; console has no errors.
-- **Performance**: a backend test loads the large dataset and checks list, search and pipeline endpoints stay under the R7 limit.
-- Tests use their own database file (set by an environment variable), never `data/accountable.db`.
+Seven phases. Each one ends in something that runs and can be checked, and its tests (listed under [Proof](#proof)) pass before the next phase starts. Update `docs/STATUS.md` at the end of each phase.
 
-### Build order
+### Phase 0: Decisions
 
-1. Repo scaffolding, scripts, database, seed, `npm run dev` on all three platforms.
-2. API with business rules and backend tests.
-3. App shell, theme tokens, fonts, shared table and drawer components.
-4. Organizations, Contacts, Deals tables and record pages.
-5. Activities and timelines.
-6. Pipeline.
-7. Dashboard (show the owner early, per concern 13).
-8. End-to-end tests, performance pass, cross-browser walkthrough, owner sign-off.
+- The owner answers the concerns at the top, or accepts the proposals.
+- The owner picks a mockup in `docs/mockups/` (A, B or C, or a mix). The Look and feel section is updated to match.
+
+Done when: no concern is still open and the Look and feel section describes one design.
+
+### Phase 1: Skeleton
+
+- Root `package.json` with the `frontend` workspace and the `dev`, `test` and `seed` scripts. `pyproject.toml` and `uv.lock` at the root.
+- FastAPI app with a health endpoint. Vite + React app that calls it through the dev proxy.
+- Database tables (SQLAlchemy Core), created on first start. Test database chosen by an environment variable.
+- Test runners wired up: pytest, Vitest, Playwright with installed Chrome, all run by `npm test`.
+- `docs/STATUS.md` says how to install and run.
+
+Done when: on a fresh clone, `npm install` then `npm run dev` opens a page that shows "API connected", on Windows and on Mac or Linux; `npm test` runs one trivial test of each kind.
+
+### Phase 2: Data and API
+
+- Sample data generator (R70) and the large generator (R71). `npm run seed` resets the data.
+- All endpoints in the API table: list with search, sort, pagination and filters; create, read, update, delete; delete impact; timelines; pipeline and move; dashboard.
+- Business rules in services: stage change (R10-R12), late deals (R13), expected revenue (R14), delete rules (R15-R16), card positions.
+
+Done when: every endpoint works against the sample data and all backend unit tests pass, including the performance test on the large dataset. No UI work yet beyond the skeleton.
+
+### Phase 3: App shell and tables
+
+- Theme tokens, bundled fonts, sidebar or top navigation (per the chosen mockup), routing.
+- Shared parts: data table (server-driven), search box, drawer form, confirm dialog, badges, money and date formatting.
+- Organizations, Contacts and Deals tables with add, edit, delete, search, sort, pagination, status and stage filters, and state kept in the URL (R20-R27).
+
+Done when: all three tables work end to end against the real API, and changes survive a refresh and a restart.
+
+### Phase 4: Record pages, activities and timelines
+
+- Organization, contact and deal pages (R30-R32).
+- Log, edit and delete activities; follow-up dates and Mark done (R40-R42).
+- Timelines, with deal activities shown on the main contact's timeline and stage-change entries (R33).
+
+Done when: every record links to the records related to it, and an activity logged on a deal shows on both the deal and its main contact.
+
+### Phase 5: Pipeline
+
+- Board with six columns, cards, column and board totals, late badges (R50-R51, R53).
+- Drag between and within columns with dnd-kit, optimistic update and rollback, keyboard moves (R52, R55).
+- Add deal in a column (R54), Won and Lost limited to the last 90 days with Show all (R50).
+
+Done when: moves survive a refresh, totals change the moment a card drops, and the stage-change rules are visible on the deal page and in the deals table.
+
+### Phase 6: Dashboard
+
+- Headline figures, line chart, bar chart, funnel, follow-ups, recent activity (R60-R63), following the chosen mockup.
+- Show it to the owner as soon as it renders with sample data (concern 13), and adjust before moving on.
+
+Done when: the owner is happy with the direction, and the figures match the database (checked by the tests).
+
+### Phase 7: Hardening and sign-off
+
+- Full end-to-end suite green. Performance check with the large dataset in the browser (R7).
+- Accessibility and polish pass: keyboard focus, empty states, error messages, console clean.
+- Manual walkthrough in Chrome, Edge, Firefox and Safari (success criteria 8 and 10).
+- Owner walkthrough and sign-off.
+
+Done when: the owner signs off.
+
+## Risks
+
+| Risk | Impact | Likelihood | What we do about it |
+|---|---|---|---|
+| `npm run dev` behaves differently on Windows (paths, killing both processes, `uv` not on PATH) | Criterion 1 fails for the owner | Medium | Phase 1 is checked on Windows first. Use `concurrently` with `--kill-others`, no shell-specific syntax in scripts, a clear message if `uv` is missing |
+| Drag and drop is flaky in automated tests | Pipeline tests fail at random or get skipped | High | Drive dnd-kit through its keyboard sensor in tests as well as pointer drags with explicit mouse steps; check the result through the API as well as the screen |
+| Card order gets corrupted (two cards with the same position, gaps too small) | Cards jump after refresh | Medium | Float positions with server-side renumbering in the same transaction; unit tests for repeated moves to the same spot |
+| Optimistic pipeline update and the server disagree | Totals show one thing, a refresh shows another | Medium | Server returns the updated deal; client replaces its copy with it; rollback and a message on failure; tested |
+| Dashboard figures drift from the data (month boundaries, time zones, won deals with future dates) | Criterion 6 fails, owner loses trust | Medium | All figures computed on the server from one function per figure; dates stored as plain dates; tests against a fixed fixture with known answers |
+| Slow tables or pipeline with a few thousand records | Criterion 9 fails | Low to medium | Server-side search, sort and pagination; indexes from the Database section; Won and Lost limited to 90 days on the board; performance test on the large dataset from Phase 2 |
+| Tests touch the real database | Owner's data is lost | Low, but serious | Test database path set by an environment variable; the test setup refuses to run if it points at `data/accountable.db` |
+| "Visually stunning" is subjective | Late rework at sign-off | Medium | Owner picks a mockup in Phase 0 and sees the real dashboard in Phase 6, before the final phase |
+| Safari can't be checked without a Mac | Criterion 10 is partly unproven | Depends on the owner | Use Playwright WebKit as a stand-in and say so at sign-off; owner decides if that is enough |
+| Sample data looks stale if seeded long ago | Late and overdue lists look odd | Low | Seed dates are relative to the day it runs; `npm run seed` refreshes |
+| Brand colors are hard to tell apart (Marigold next to Coral) and faint on white | Charts are hard to read for some people | Medium | Every stage is labelled by name next to its color; darker text shades from the Colors table |
+
+## Proof
+
+Tests run with `npm test`, against their own database. Each test names the requirement or success criterion it proves.
+
+### Backend unit tests (pytest)
+
+Records and validation
+- Creating an organization, contact, deal and activity with valid data saves it; missing required fields return 422 with field messages (Records).
+- A deal can't be created or edited without an organization (Records).
+- An activity must be linked to exactly one of contact or deal.
+- A `stage_change` activity can't be created, edited or deleted through the API (concern 7).
+
+Stage change rules
+- Changing a deal's stage sets its probability to the new stage's usual value, for every stage (R10).
+- Changing a stage logs "Moved from {old} to {new}" on the deal (R10).
+- A hand-set probability is kept on other edits and replaced on the next stage change (R11).
+- Moving within the same column changes neither probability nor stage and logs nothing (R11).
+- Moving to Won makes a lead or qualified main contact a customer; a deal with no main contact moves to Won without error; moving out of Won leaves the contact a customer (R12, concern 9).
+
+Calculations
+- A deal is late only when it's open and its close date is before today; Won and Lost deals are never late (R13).
+- Expected revenue per deal and the open totals exclude Won and Lost (R14).
+
+Deleting
+- Deleting an organization keeps its contacts and deals with a blank organization (R15).
+- Deleting a contact keeps their deals with a blank main contact and deletes the activities logged on the contact (R15).
+- Deleting a deal deletes its activities, including stage-change entries (R15).
+- Delete impact returns the right counts for each kind of record (R15).
+- A failure partway through a delete leaves nothing changed (R16).
+
+Lists
+- Search matches each listed field, ignoring case, across all pages (R21, R22).
+- Sorting works on every sortable column in both directions (R21).
+- Pagination returns the right slice and total (R21).
+- Contact status filter and deal stage and open filters return the right records (R23, R24).
+
+Timelines
+- A deal's timeline lists its activities newest first (R33).
+- A contact's timeline includes their own activities and those of deals where they're the current main contact, newest first; changing the main contact moves the deal's activities to the new contact (R41, concern 8).
+
+Pipeline positions
+- A card dropped between two cards gets a position between them; at the top or bottom, before the first or after the last (R52).
+- Repeated drops into the same spot trigger renumbering and keep the order correct (R52).
+- A move to another column applies the stage change rules (R52).
+
+Dashboard
+- Against a fixed fixture, every figure has the expected value: open value, expected revenue, revenue and deals won this month and last month, revenue won per month, deals won and lost per month, funnel values and counts (R61, criterion 6).
+- A won deal counts in the month of its close date (R62).
+- Follow-ups are grouped into overdue, due today and upcoming (next 7 days); done follow-ups and later ones are left out (R42, concern 10).
+- Recent activity returns the latest 10, including stage changes (R61).
+
+Seed and setup
+- A new database is created and seeded on first start (R2).
+- Seeding twice gives the same data (R70).
+- The seed has every contact status, every stage, late deals, Won and Lost spread over 12 months, and overdue, today and upcoming follow-ups (R70).
+- The test setup refuses to run against `data/accountable.db` (Risks).
+
+Performance
+- With the large dataset (R71): list, search and sort for each table, the pipeline and the dashboard each respond in under 300 ms (R7, criterion 9).
+
+### Frontend unit tests (Vitest)
+
+- Money formatting: `$12,500`, `$0`, short axis form `$40k` and `$1.2M` (Tone).
+- Date formatting and the late check for display (R13).
+- Column and board totals computed from the cards on the board, before and after a move (R53).
+- Optimistic move: the card moves and totals change at once; on a failed save the card goes back and a message shows (R53).
+- Position helper picks the neighbours for a drop at the top, middle and bottom of a column (R52).
+- Deal form: required fields, value of 0 or more, probability 0-100, organization required (R26).
+- Contact form: email format checked only if given.
+- Table state is read from and written to the URL: search, sort, filter, page (R25).
+- Confirm dialog shows the right wording and counts for each kind of record (R15).
+- Timeline renders newest first, hides Edit and Delete on stage changes, shows "On deal" links on a contact timeline (R33).
+- Follow-up list groups items and Mark done removes one (R42).
+
+### End-to-end tests (Playwright, installed Chrome)
+
+The tests start the app themselves on the test database, reseeded before each file.
+
+1. **Start**: opening the app lands on the dashboard with figures, both charts, the funnel, follow-ups and recent activity, all showing data (criterion 1, R60-R61).
+2. **Organizations**: add, find by search, sort by a column, edit, then reload and restart the backend; changes are still there (criterion 2).
+3. **Contacts**: same as 2, plus adding a lead with no organization, and the status filter (criteria 2 and 3).
+4. **Deals**: same as 2, plus the late badge on a late deal (criteria 2 and 4).
+5. **Pagination**: moving to page 2 and searching for a record that's only on a later page finds it (R21).
+6. **Delete organization**: the dialog names the counts; after deleting, its contacts and deals still exist with no organization (criterion 2, R15).
+7. **Delete contact**: their deals remain with no main contact; their activities are gone (R15).
+8. **Delete deal**: its activities are gone (R15).
+9. **Record pages**: an organization shows its contacts and deals; a contact shows their organization and deals; a deal shows its organization and main contact (criterion 3).
+10. **Drag to another column**: the stage and probability change on the card, the deal page and the deals table; a stage-change entry appears on the deal timeline and in recent activity; column and board totals change straight away (criteria 4 and 5).
+11. **Drag within a column and between positions**: a card dropped in the middle of its own column, and in the middle of another column, stays exactly there after a reload (criterion 4).
+12. **Move to Won**: the main contact becomes a customer, and the dashboard's won figures and charts include the deal (criteria 4 and 6).
+13. **Add deal in a column**: the new deal starts at that column's stage and probability (criterion 4).
+14. **Hand-set probability**: edit a deal's probability, reload, it's kept; drag to another stage, it resets (R11).
+15. **Activity on a deal**: log a call with a follow-up date; it appears on the deal's timeline and its main contact's timeline, newest first, and on the dashboard as due or upcoming (criterion 5).
+16. **Activity on a contact**: it appears only on that contact (criterion 5).
+17. **Mark done**: marking a follow-up done on the dashboard removes it from the dashboard and shows it done on the timeline (criterion 5).
+18. **Edit and delete activity**: both work; a stage-change entry has neither option (concern 7).
+19. **Reset**: after making changes, running the seed command brings back the sample data (criterion 2).
+20. **Keyboard move**: a card can be moved to another column with the keyboard (R55).
+21. **Console**: every test fails if the browser console logs an error (criterion 8, R8).
+
+### Manual checks before sign-off
+
+Tests can't prove these, so they're checked by hand and noted in `docs/STATUS.md`:
+
+- Install and run from a fresh clone on Windows and on Mac or Linux, following only `docs/STATUS.md` (criterion 1).
+- Use every section and action in Chrome, Edge, Firefox and Safari, each screen checked by eye, console open (criteria 8 and 10).
+- With the large dataset loaded, tables, search and the pipeline feel instant (criterion 9).
+- The owner walks through it and signs off, including on whether the dashboard is visually stunning (criteria 7 and 8).
