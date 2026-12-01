@@ -1,6 +1,6 @@
 # Alternative instructions for cheap or free LLMs
 
-These instructions are based on the main instructions in [course/instructions/week1day5.md](../instructions/week1day5.md). They're more suitable if you're working with cheap or free models. You add a reviewer subagent, then sign-in and a shared database on Supabase, and deploy the app to Render, through the same six stages.
+These instructions are based on the main route. They're more suitable if you're working with cheap or free models. You add a reviewer subagent, then sign-in and a shared database on Supabase, and deploy the app to Render, through the same six stages.
 
 **What's different from the main instructions:**
 
@@ -11,7 +11,7 @@ These instructions are based on the main instructions in [course/instructions/we
 - You check the live database in Supabase's own dashboard, with no Supabase MCP server.
 - No second review with Codex.
 - Your agent builds one phase per session.
-- You carry on from your own Day 4 build. My branches hold my full build, so stay on your own.
+- You carry on from your own Day 4 build.
 
 The tips in [week1day3.md](week1day3.md) still apply.
 
@@ -64,7 +64,7 @@ git checkout -b multi-user
 
 Supabase holds the database and the sign-in. Its free plan is enough.
 
-1. Sign up at https://supabase.com and create a new project. Use only letters and numbers in the database password, since symbols such as `@` and `#` break the connection string. Save the password. Pick the region nearest you. I chose East US (North Virginia). Leave the **Security options** as they are.
+1. Sign up at https://supabase.com and create a new project. Use only letters and numbers in the database password, since symbols such as `@` and `#` break the connection string. Save the password. Pick the region nearest you. Leave the **Security options** as they are.
 2. Click **Connect** at the top of the project, choose **Session pooler** and copy the connection string. Put your database password in place of `[YOUR-PASSWORD]`, square brackets included.
 3. In the same **Connect** dialog, choose your framework under **App Frameworks** to see the **Project URL** and the **publishable key**, starting `sb_publishable_`, and copy both. The key is also in **Settings**, under **API Keys**. Copy only the values. The names the dialog puts in front of them, such as `VITE_SUPABASE_URL`, aren't the ones `.env` uses.
 4. In **Authentication**, open **Users**, click **Add user** and then **Create new user**. Enter your email and a password, leave **Auto confirm user?** ticked and click **Create user**.

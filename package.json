@@ -1,0 +1,25 @@
+{
+  "name": "accountable",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "check-prerequisites": "node scripts/check_prerequisites.mjs",
+    "predev": "node scripts/check_prerequisites.mjs",
+    "dev": "concurrently --kill-others --names api,web --prefix-colors cyan,green \"uv run uvicorn app.main:app --app-dir backend --port 8000\" \"npm run dev -w frontend\"",
+    "preseed": "node scripts/check_prerequisites.mjs",
+    "seed": "uv run python backend/seed.py",
+    "pretest": "node scripts/check_prerequisites.mjs",
+    "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
+    "test:backend": "uv run pytest",
+    "test:frontend": "npm run test -w frontend",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.0.7"
+  }
+}

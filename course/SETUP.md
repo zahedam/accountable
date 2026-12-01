@@ -34,7 +34,7 @@ On a PC, if `npm --version` says running scripts is disabled on this system, run
 
 ## Install your coding agent
 
-Follow step 1 of the guide for your agent in [coding_agents/](coding_agents/) to install it and sign in. I use Claude Code: [coding_agents/claude_code.md](coding_agents/claude_code.md).
+Follow step 1 of the guide for your agent in [coding_agents/](coding_agents/) to install it and sign in. The lessons use Claude Code: [coding_agents/claude_code.md](coding_agents/claude_code.md).
 
 ## Clone the repo
 
@@ -43,7 +43,7 @@ In the VS Code terminal:
 ```
 mkdir ~/projects
 cd ~/projects
-git clone https://github.com/ed-donner/accountable
+git clone https://github.com/zahedam/accountable
 ```
 
 Skip the `mkdir` if you already have a projects folder. Keep it out of folders that OneDrive or iCloud sync.

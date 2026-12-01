@@ -1,12 +1,12 @@
 # Week 1 Day 2 with Codex
 
-Codex is OpenAI's coding agent. In the lesson I use Claude Code; this guide covers the same day in the Codex CLI, run in the VS Code terminal, with the same steps in the same order.
+Codex is OpenAI's coding agent. The lessons use Claude Code; this guide covers the same day in the Codex CLI, run in the VS Code terminal, with the same steps in the same order.
 
 Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
 
 ## The commands in each agent
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+These are the Claude Code commands used in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
 
 | What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
@@ -185,7 +185,7 @@ It installs into `.agents/skills/`. You don't need to install one today.
 
 Codex's plugin directory, which it shares with ChatGPT, is separate from Claude Code's: run `/plugins` to browse it, and start a new session after installing one.
 
-The plugin I install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
+The plugin the lessons install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a codex
@@ -233,14 +233,3 @@ git commit -m "Day 2 setup"
 ```
 
 `.gitignore` keeps `.env` out of the commit.
-
-To jump to my ending point instead, commit or stash your own changes and run:
-
-```bash
-git checkout week1day2-end
-```
-
-My branch has Claude Code's setup, not yours. After switching:
-
-- If you did today's steps and committed them, bring your files across from `main` with `git checkout main -- .agents .codex skills-lock.json`.
-- If you didn't, redo steps 6, 7 and 10 of this guide. For the brand skill, copy my `.claude/skills/brand/` folder to `.agents/skills/brand/`, since `docs/BRAND.md` is gone on my branch.

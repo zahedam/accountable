@@ -6,6 +6,8 @@ Requirements and design for the MVP described in `docs/intent.md`. Stack from `d
 
 Things to settle or watch before and during the build. Each one has a proposed answer, which the rest of this spec follows unless the owner says otherwise.
 
+Decided 2026-12-01: the owner accepted every proposal below as written.
+
 1. **Six stages, five brand colors.** The brand gives five colors in order (Sea Green, Marigold, Coral, Cerulean, Raspberry). Proposal: the four open stages take the first four in order, Won takes Midnight, Lost takes a neutral grey, and Raspberry is kept for alerts (late deals, overdue follow-ups) so it always means "needs attention". See [Stage colors](#stage-colors).
 2. **Contrast.** Cerulean with white text is 3.96:1 and Raspberry with white text is 3.62:1, both below the 4.5:1 needed for small text. Sea Green and Marigold fail as text on white (the brand already says so). Proposal: use the brand colors as fills and chart marks; use darker shades (listed in [Colors](#colors)) for small text and for small badges with white text. Raspberry and Cerulean fills with white text are fine at 14px bold or larger.
 3. **Fonts with no internet.** The brand fonts come from Google Fonts, but the app must work offline. Proposal: bundle them with `@fontsource` packages so they ship with the frontend.
@@ -220,6 +222,21 @@ JSON over `/api`. List endpoints take `q`, `sort` (field), `order` (`asc`/`desc`
 | `GET /api/industries` | distinct industries for suggestions |
 
 ### Look and feel
+
+#### Chosen design
+
+The owner chose **mockup A** (`docs/mockups/a-dashboard.html`, `docs/mockups/a-pipeline.html`) on 2026-12-01. It is the closest to this spec as written: a white sidebar that keeps the record tables in view, an Instrument Serif greeting as the one accent, four plain stat cards, and the pipeline as horizontal bars beside the line chart, so every figure is easy to scan. The rest of this section describes mockup A. Where the mockup and this section disagree, this section wins.
+
+What mockup A adds to the original design:
+
+- Dashboard header: the greeting, today's date under it in `--ink-muted`, and an "Add deal" button on the right.
+- Stat cards: a short line under each figure ("50 open deals", "Value times probability of close", "-5.2% on October" with the change in Raspberry text shade when down and Sea Green text shade when up, "10 in October, 2 lost this month").
+- Pipeline visual: one row per stage, a stage dot and name on the left, a bar whose length is the stage's value, and under the bar "$412,500 · 18 deals · exp. $41,250" in mono. The Won row says "last 90 days" instead of an expected figure.
+- Follow-ups: grouped under small-caps headings OVERDUE (Raspberry text shade), DUE TODAY and UPCOMING; each item has a checkbox, the description, the linked contact or deal in Cerulean text shade (links are Cerulean text shade throughout), and the follow-up date on the right in mono (Raspberry text shade when overdue).
+- Recent activity: each row has a small tinted icon square (arrow for stage changes, phone, mail, note), the description, the linked record, and the time on the right ("Today, 10:42").
+- Pipeline header: the title, then Open deals, Open value and Expected revenue figures, a "Show all closed" switch, a "Search deals" box that filters the cards on the board, and "Add deal".
+- Pipeline columns: header with stage dot, name and a count pill, then value and "exp. $41,250" (Won and Lost: "last 90 days"). "Add deal" sits at the bottom of each column. A column shows its first 40 cards, then a "Show 40 more of N" button, as the mockup's "14 more" suggests. The sample data never reaches 40 in a column; with thousands of deals, drawing every draggable card made the board slow (R7).
+- Late badge: a filled pill using the Raspberry text shade `#C42552` with white text, so it passes contrast (concern 2).
 
 #### Colors
 

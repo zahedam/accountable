@@ -1,12 +1,12 @@
 # Week 1 Day 2 with Antigravity CLI
 
-Antigravity CLI (`agy`) is Google's coding agent for the terminal. It replaced Gemini CLI for personal Google accounts in June 2026, and it works on a free Google account, which makes it one of the free routes for the course. In the lesson I use Claude Code; this guide covers the same day in Antigravity CLI, run in the VS Code terminal.
+Antigravity CLI (`agy`) is Google's coding agent for the terminal. It replaced Gemini CLI for personal Google accounts in June 2026, and it works on a free Google account, which makes it one of the free routes for the course. The lessons use Claude Code; this guide covers the same day in Antigravity CLI, run in the VS Code terminal.
 
 Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
 
 ## The commands in each agent
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+These are the Claude Code commands used in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
 
 | What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Deny beats ask, and ask beats allow. Deny rules apply in every mode. `command(gi
 
 - **default:** shows each file change as a diff for you to review, and asks before running commands.
 - **accept-edits:** makes file changes without asking, and still asks before commands.
-- **auto:** makes file changes, runs commands in a sandbox, and checks commands that need to leave it. It's the closest match to Claude Code's Auto mode, which I use in the lessons. It needs a personal Google account, and on Windows, Windows 11 24H2 or later; where it isn't available, Shift+Tab skips it.
+- **auto:** makes file changes, runs commands in a sandbox, and checks commands that need to leave it. It's the closest match to Claude Code's Auto mode, which the lessons use. It needs a personal Google account, and on Windows, Windows 11 24H2 or later; where it isn't available, Shift+Tab skips it.
 - **plan:** works out the steps before it writes code.
 
 ## 7. MCP: the Playwright server
@@ -171,7 +171,7 @@ You don't need to install one today.
 
 Antigravity has its own plugin marketplace, `antigravity-plugins-official`. Run `/plugin` and open the Discover tab to browse it, or install from the terminal with `agy plugin install <name>`. `agy plugin import claude` brings across the plugins you've installed in Claude Code.
 
-The plugin I install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
+The plugin the lessons install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a antigravity-cli
@@ -218,14 +218,3 @@ git commit -m "Day 2 setup"
 ```
 
 `.gitignore` keeps `.env` out of the commit.
-
-To jump to my ending point instead, commit or stash your own changes and run:
-
-```bash
-git checkout week1day2-end
-```
-
-My branch has Claude Code's setup, not yours. Your permission rules live in your home folder, so they still apply. After switching:
-
-- If you did today's steps and committed them, bring your files across from `main` with `git checkout main -- .agents skills-lock.json`.
-- If you didn't, redo steps 7 and 10 of this guide. For the brand skill, copy my `.claude/skills/brand/` folder to `.agents/skills/brand/`, since `docs/BRAND.md` is gone on my branch.
