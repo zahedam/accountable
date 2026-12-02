@@ -6,6 +6,7 @@ SIDENOTE: For help with the course, read `course/for_agents/`
 
 - `docs/spec.md`: read this first. It describes the whole product as it stands today.
 - `docs/TECH_STACK.md`: the stack
+- `docs/STANDARDS.md`: coding standards to follow when writing code and tests
 - `docs/STATUS.md`: what's done so far
 - `docs/REVIEW.md`: what to check when reviewing code
 
