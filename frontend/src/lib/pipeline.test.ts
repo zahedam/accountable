@@ -1,7 +1,7 @@
 // F12-F14: totals, drop neighbours, and applying and undoing a move.
 import type { Deal, PipelineColumn } from "../api/types";
 import { STAGES, type Stage } from "./deals";
-import { boardTotals, columnTotals, moveCard, neighboursOf, replaceDeal } from "./pipeline";
+import { boardTotals, cardTitle, columnTotals, moveCard, neighboursOf, replaceDeal } from "./pipeline";
 
 const TODAY = "2026-11-18";
 
@@ -85,4 +85,12 @@ test("F14: a move applies the stage's probability, and moving back restores the 
 
   const saved = { ...card, probability: 50, position: 4.5 };
   expect(replaceDeal(moved, saved)[2].deals[1].position).toBe(4.5);
+});
+
+test("card titles leave out the organization, as in mockup A", () => {
+  expect(cardTitle({ name: "Acme - 50 seat licence", organization_name: "Acme" })).toBe("50 seat licence");
+  expect(cardTitle({ name: "Acme - pilot", organization_name: "Acme" })).toBe("Pilot");
+  expect(cardTitle({ name: "Renewal for Acme", organization_name: "Acme" })).toBe("Renewal for Acme");
+  expect(cardTitle({ name: "Acme - ", organization_name: "Acme" })).toBe("Acme - ");
+  expect(cardTitle({ name: "Orphan deal", organization_name: null })).toBe("Orphan deal");
 });

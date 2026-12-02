@@ -11,8 +11,10 @@ import { DealCard } from "./DealCard";
 
 export const columnDroppableId = (stage: Stage) => `column-${stage}`;
 
-/** Cards drawn per column before "Show more". The rest stay below; drawing thousands of draggable cards is slow. */
-export const CARDS_PER_STEP = 40;
+/** Cards a column shows before "N more", as in mockup A, so the board fits on one screen. */
+export const CARDS_SHOWN = 4;
+/** Cards each "N more" click adds. Drawing thousands of draggable cards at once is slow (R7). */
+export const CARDS_PER_STEP = 20;
 
 type ColumnProps = {
   column: PipelineColumn;
@@ -25,7 +27,7 @@ type ColumnProps = {
 export function Column({ column, visibleDealIds, dragDisabled, showAllClosed, onAddDeal }: ColumnProps) {
   const { setNodeRef } = useDroppable({ id: columnDroppableId(column.stage) });
   const totals = columnTotals(column.deals);
-  const [limit, setLimit] = useState(CARDS_PER_STEP);
+  const [limit, setLimit] = useState(CARDS_SHOWN);
   const matching = visibleDealIds ? column.deals.filter((deal) => visibleDealIds.has(deal.id)) : column.deals;
   // Always the top of the column, so a drop position among these cards is the same in the full order.
   const deals = matching.slice(0, limit);
@@ -61,8 +63,13 @@ export function Column({ column, visibleDealIds, dragDisabled, showAllClosed, on
         {deals.length === 0 && <div className="column-empty">No deals</div>}
       </div>
       {notShown > 0 && (
-        <button type="button" className="add-deal" onClick={() => setLimit((current) => current + CARDS_PER_STEP)}>
-          Show {formatNumber(Math.min(notShown, CARDS_PER_STEP))} more of {formatNumber(notShown)}
+        <button
+          type="button"
+          className="more-button"
+          onClick={() => setLimit((current) => current + CARDS_PER_STEP)}
+          aria-label={`Show ${formatNumber(Math.min(notShown, CARDS_PER_STEP))} more ${column.stage} deals`}
+        >
+          {formatNumber(notShown)} more
         </button>
       )}
       {column.hidden_count > 0 && (

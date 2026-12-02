@@ -2,14 +2,14 @@
 import { test, expect } from "./fixtures";
 import { reseed } from "./helpers/app";
 import { drawer, pick, save } from "./helpers/ui";
-import { column, columnOrder, waitForBoard } from "./helpers/pipeline";
+import { column, columnCount, columnOrder, waitForBoard } from "./helpers/pipeline";
 
 test.beforeAll(() => reseed());
 
 test("E13: add a deal straight into the Negotiation column", async ({ page }) => {
   await page.goto("/pipeline");
   await waitForBoard(page);
-  const count = (await columnOrder(page, "Negotiation")).length;
+  const count = await columnCount(page, "Negotiation");
 
   await page.getByRole("button", { name: "Add deal to Negotiation" }).click();
   await expect(drawer(page).getByLabel("Stage")).toHaveValue("Negotiation");
@@ -20,7 +20,7 @@ test("E13: add a deal straight into the Negotiation column", async ({ page }) =>
   await drawer(page).getByLabel("Close date").fill("2027-02-15");
   await save(page);
 
-  await expect.poll(() => columnOrder(page, "Negotiation")).toHaveLength(count + 1);
+  await expect.poll(() => columnCount(page, "Negotiation")).toBe(count + 1);
   expect((await columnOrder(page, "Negotiation"))[0]).toBe("Board-added expansion");
   const newCard = column(page, "Negotiation").getByTestId("deal-card").first();
   await expect(newCard).toContainText("75%");

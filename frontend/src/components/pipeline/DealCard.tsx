@@ -4,12 +4,13 @@ import { CSS } from "@dnd-kit/utilities";
 import { useNavigate } from "react-router-dom";
 import type { Deal } from "../../api/types";
 import { formatDate, formatMoney, formatPercent } from "../../lib/format";
+import { cardTitle } from "../../lib/pipeline";
 import { LateBadge } from "../Badges";
 
 export function DealCardBody({ deal }: { deal: Deal }) {
   return (
     <>
-      <div className="deal-name">{deal.name}</div>
+      <div className="deal-name" title={deal.name}>{cardTitle(deal)}</div>
       <div className="deal-org">{deal.organization_name ?? "No organization"}</div>
       <div className="deal-meta">
         <span className="deal-value">{formatMoney(deal.value_cents)}</span>

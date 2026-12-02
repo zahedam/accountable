@@ -1,5 +1,7 @@
 /* Pipeline board, from mockup A. */
 .pipeline-header { align-items: center; }
+/* Mockup A gives the board slightly wider margins than other pages. */
+.main:has(.pipeline-header) { padding-left: 24px; padding-right: 24px; }
 .totals { display: flex; gap: 32px; }
 .total-label { color: var(--ink-muted); font-size: 13px; }
 .total-value { font-family: var(--mono); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -8,10 +10,10 @@
 .switch[data-state="checked"] { background: var(--sea-green-text); }
 .switch-thumb { display: block; width: 14px; height: 14px; border-radius: 50%; background: #ffffff; transform: translateX(2px); transition: transform 120ms; }
 .switch[data-state="checked"] .switch-thumb { transform: translateX(16px); }
-.search-box-narrow { min-width: 200px; }
+.pipeline-header .page-header-left { gap: 88px; }
 .board-note { margin: -12px 0 12px; }
 
-.board { display: grid; grid-template-columns: repeat(6, minmax(176px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
+.board { display: grid; grid-template-columns: repeat(6, minmax(176px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: stretch; }
 .column { background: var(--column); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 640px; }
 .column-head { padding: 4px 4px 6px; }
 .column-title { display: flex; align-items: center; gap: 8px; }
@@ -22,7 +24,8 @@
 }
 .column-figures { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); margin-top: 6px; line-height: 1.6; }
 .column-figures b { color: var(--ink); font-weight: 600; }
-.column-cards { display: flex; flex-direction: column; gap: 10px; min-height: 80px; flex: 1; }
+/* "N more" and "Add deal" sit right under the last card, as in mockup A. */
+.column-cards { display: flex; flex-direction: column; gap: 10px; min-height: 80px; }
 .column-empty { text-align: center; color: var(--ink-muted); font-size: 13px; padding: 24px 0; }
 
 .deal-card {
@@ -46,3 +49,5 @@
 }
 .add-deal:hover { background: rgba(255, 255, 255, 0.6); color: var(--ink); }
 .more { text-align: center; color: var(--ink-muted); font-size: 13px; }
+.more-button { border: 0; background: transparent; color: var(--ink-muted); font: inherit; font-size: 13px; cursor: pointer; padding: 4px; border-radius: 8px; }
+.more-button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.6); }

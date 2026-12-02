@@ -40,6 +40,7 @@ Other commands:
 - 2026-12-01: Phase 6 done. Dashboard as mockup A: stat cards, revenue line chart, won and lost bar chart, pipeline bars, follow-ups with Mark done, recent activity. Brand colors fail some general chart contrast checks, so stage names, legends, tooltips and screen-reader tables carry the meaning too; Lost uses the grey `#8FA5AC`, which passes colorblind separation from Sea Green.
 - 2026-12-01: Phase 7, automated part done. `npm test`: 81 backend, 41 frontend and 26 end-to-end tests pass, twice in a row. Two bugs found and fixed on the way: the sample data's stage history could be out of order, and an activity logged straight after a stage change sorted below it.
 - 2026-12-01: `npm test` now runs all three suites even when one fails, prints a pass or fail summary, and exits non-zero if any test failed (checked with a deliberately failing backend and frontend test). Documented in `AGENTS.md` under Testing.
+- 2026-12-02: Compared the app with mockup A again: the pipeline now has the mockup's 24px side margins, and "N more" and "Add deal" sit right under the cards. A test run failed because a second run started beside it and stopped its servers; the end-to-end setup now refuses to start while another run is active.
 
 ## Differences from docs/plan.md
 

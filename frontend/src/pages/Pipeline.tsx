@@ -63,7 +63,7 @@ export default function Pipeline() {
             </Switch.Root>
             Show all closed
           </label>
-          <label className="search-box search-box-narrow">
+          <label className="search-box">
             <Search size={16} aria-hidden="true" />
             <span className="visually-hidden">Search deals</span>
             <input type="search" placeholder="Search deals" value={search} onChange={(event) => setSearch(event.target.value)} />
