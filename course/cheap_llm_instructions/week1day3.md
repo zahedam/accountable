@@ -1,8 +1,8 @@
 # Alternative instructions for cheap or free LLMs
 
-These instructions are based on the prompts on my Week 1 Day 3 slides and the main instructions in [course/instructions/week1day3.md](../instructions/week1day3.md). They're more suitable if you're working with cheap or free models. You follow the same six stages as the lecture with a much smaller build.
+These instructions are based on the prompts on the Week 1 Day 3 slides. They're more suitable if you're working with cheap or free models. You follow the same six stages as the lecture with a much smaller build.
 
-**The route through the course.** You build a simpler CRM: the MVP today, a harness and dark mode on Day 4, sign-in and a deploy to Render on Day 5, and a pipeline board on Week 2 Day 5. Week 2 Days 2 to 4 are lectures only. My branches hold my full build, which is much bigger than this one, so stay on your own build throughout.
+**The route through the course.** You build a simpler CRM: the MVP today, a harness and dark mode on Day 4, sign-in and a deploy to Render on Day 5, and a pipeline board on Week 2 Day 5. Week 2 Days 2 to 4 are lectures only. Stay on your own build throughout.
 
 **What's different from the main instructions:**
 
@@ -32,7 +32,7 @@ These instructions are based on the prompts on my Week 1 Day 3 slides and the ma
 
 You share today's documents in a pull request at the end of the day, and that needs your own fork:
 
-1. Open https://github.com/ed-donner/accountable and click **Fork**, then **Create fork**.
+1. Open this repo on GitHub and click **Fork**, then **Create fork**.
 2. Add your fork as a second remote, with your GitHub username in place of `<username>`:
 
 ```

@@ -1,12 +1,12 @@
 # Week 1 Day 2 with OpenCode
 
-OpenCode is an open source coding agent that works with many model providers, including free models through OpenCode's own service, OpenCode Zen (its docs now call it the OpenCode Console). In the lesson I use Claude Code; this guide covers the same day in OpenCode V2, run in the VS Code terminal. With its free models, OpenCode is one of the free routes for the course. Expect to need patience: free models are slower and less capable than paid ones.
+OpenCode is an open source coding agent that works with many model providers, including free models through OpenCode's own service, OpenCode Zen (its docs now call it the OpenCode Console). The lessons use Claude Code; this guide covers the same day in OpenCode V2, run in the VS Code terminal. With its free models, OpenCode is one of the free routes for the course. Expect to need patience: free models are slower and less capable than paid ones.
 
 Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
 
 ## The commands in each agent
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+These are the Claude Code commands used in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
 
 | What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
@@ -177,7 +177,7 @@ You don't need to install one today.
 
 ## 10. A plugin
 
-OpenCode's plugins are JavaScript or TypeScript code: npm packages listed under `plugins` in the config, or files in `.opencode/plugins/`. The plugin I install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
+OpenCode's plugins are JavaScript or TypeScript code: npm packages listed under `plugins` in the config, or files in `.opencode/plugins/`. The plugin the lessons install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a opencode
@@ -223,14 +223,3 @@ git commit -m "Day 2 setup"
 ```
 
 `.gitignore` keeps `.env` out of the commit.
-
-To jump to my ending point instead, commit or stash your own changes and run:
-
-```bash
-git checkout week1day2-end
-```
-
-My branch has Claude Code's setup, not yours. After switching:
-
-- If you did today's steps and committed them, bring your files across from `main` with `git checkout main -- .agents opencode.jsonc skills-lock.json`.
-- If you didn't, redo steps 6, 7 and 10 of this guide. The brand skill works as it is, since OpenCode reads `.claude/skills/`.

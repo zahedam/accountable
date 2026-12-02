@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C - Pipeline - Accountable</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  .shell { max-width: 1440px; margin: 0 auto; padding: 16px 32px 32px; }
+  .topnav { display: flex; align-items: center; gap: 24px; padding: 10px 12px 10px 18px; margin-bottom: 24px; }
+  .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .logo { width: 26px; height: 26px; border-radius: 7px; background: var(--sea-green); display: grid; place-items: center; font-weight: 700; color: var(--midnight); font-size: 14px; }
+  .nav { display: flex; gap: 4px; }
+  .nav-item { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; color: var(--ink-muted); font-weight: 500; }
+  .nav-item.active { background: var(--midnight); color: #FFFFFF; font-weight: 600; }
+  .nav-right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .nav-right .search-box { background: var(--bg); box-shadow: none; min-width: 240px; }
+  .page-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0; }
+  .figures { display: flex; gap: 28px; align-items: flex-end; }
+  .figure-label { color: var(--ink-muted); font-size: 13px; }
+  .figure-value { font-family: var(--mono); font-size: 22px; font-weight: 600; }
+  .figure-value.big { font-size: 28px; }
+  .segmented { display: inline-flex; background: var(--panel); border-radius: 10px; padding: 3px; box-shadow: var(--shadow); }
+  .segmented span { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+  .segmented span.on { background: var(--bg); color: var(--ink); }
+  .strip { display: flex; gap: 3px; height: 8px; margin-bottom: 20px; }
+  .strip div { border-radius: 4px; }
+  .board { display: grid; grid-template-columns: repeat(6, minmax(180px, 1fr)); gap: 14px; }
+  .column { padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 8px; min-height: 620px; }
+  .column-head { padding: 0 4px 8px; }
+  .column-title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+  .column-count { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--ink-muted); }
+  .column-money { font-family: var(--mono); font-size: 18px; font-weight: 600; margin-top: 8px; }
+  .column-exp { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); }
+  .deal-card { background: var(--bg); border-radius: 10px; padding: 12px; }
+  .deal-card.selected { background: #FFFFFF; box-shadow: 0 10px 26px rgba(7, 59, 76, .16), inset 0 0 0 2px var(--sea-green); }
+  .deal-name { font-weight: 600; line-height: 1.3; }
+  .deal-org { color: var(--ink-muted); font-size: 12px; margin-top: 1px; }
+  .deal-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .deal-value { font-family: var(--mono); font-weight: 600; }
+  .pill { font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+  .deal-date { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .deal-date.late { color: var(--raspberry-text); font-weight: 600; }
+  .add-deal { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; border-radius: 10px; color: var(--ink-muted); font-weight: 600; font-size: 13px; margin-top: auto; }
+  .more { color: var(--ink-muted); font-size: 12px; padding: 2px 8px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="panel topnav">
+    <div class="wordmark"><span class="logo">A</span>Accountable</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="nav-right"><div class="search-box" id="search"></div><a class="button button-primary" href="#">+ Add deal</a></div>
+  </header>
+
+  <div class="page-head">
+    <div>
+      <h1>Pipeline</h1>
+      <div class="segmented" style="margin-top:10px"><span class="on">Closed in last 90 days</span><span>All closed</span></div>
+    </div>
+    <div class="figures">
+      <div><div class="figure-label">Open deals</div><div class="figure-value" id="t-count"></div></div>
+      <div><div class="figure-label">Open value</div><div class="figure-value" id="t-value"></div></div>
+      <div><div class="figure-label">Expected revenue</div><div class="figure-value big" id="t-expected"></div></div>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="board" id="board"></div>
+</div>
+<script src="shared/mockup.js"></script>
+<script>
+  renderNav(document.getElementById("nav"), "pipeline");
+  document.getElementById("search").innerHTML = icon("search", 16) + "Search deals";
+  document.getElementById("t-count").textContent = MOCK.openCount;
+  document.getElementById("t-value").textContent = formatMoney(MOCK.openValue);
+  document.getElementById("t-expected").textContent = formatMoney(MOCK.openExpected);
+  document.getElementById("strip").innerHTML = MOCK.openStages.map((s) => `<div style="flex:${s.value};background:${STAGE_COLORS[s.stage]}" title="${s.stage} ${formatMoney(s.value)}"></div>`).join("");
+
+  const pillStyle = {
+    New: "background:rgba(6,214,160,.16);color:#047A5C",
+    Qualified: "background:rgba(255,193,69,.22);color:#8A5A00",
+    Proposal: "background:rgba(247,140,107,.2);color:#B4451F",
+    Negotiation: "background:rgba(17,138,178,.14);color:#0E7596",
+    Won: "background:rgba(7,59,76,.1);color:#073B4C",
+    Lost: "background:rgba(143,165,172,.2);color:#4F6D77",
+  };
+
+  document.getElementById("board").innerHTML = Object.keys(MOCK.pipeline).map((stage) => {
+    const totals = STAGE_TOTALS[stage];
+    const closed = stage === "Won" || stage === "Lost";
+    const expected = (totals.value * STAGE_PROBABILITY[stage]) / 100;
+    const cards = MOCK.pipeline[stage].map((d, i) => `
+      <div class="deal-card ${stage === "Qualified" && i === 0 ? "selected" : ""}">
+        <div class="deal-name">${dealTitle(d)}</div>
+        <div class="deal-org">${d.org}</div>
+        <div class="deal-row"><span class="deal-value">${formatMoney(d.value)}</span><span class="pill" style="${pillStyle[stage]}">${d.probability}%</span></div>
+        <div class="deal-date ${d.late ? "late" : ""}"><span>${d.close}</span>${d.late ? '<span class="badge badge-late">Late</span>' : ""}</div>
+      </div>`).join("");
+    return `
+      <section class="panel column">
+        <div class="column-head">
+          <div class="column-title"><span class="stage-dot" style="background:${STAGE_COLORS[stage]}"></span>${stage}<span class="column-count">${totals.count} deals</span></div>
+          <div class="column-money">${formatMoney(totals.value)}</div>
+          <div class="column-exp">${closed ? "last 90 days" : "exp. " + formatMoney(expected)}</div>
+        </div>
+        ${cards}
+        <div class="more">${totals.count - MOCK.pipeline[stage].length} more</div>
+        <a class="add-deal" href="#">${icon("plus", 14)}Add deal</a>
+      </section>`;
+  }).join("");
+</script>
+</body>
+</html>

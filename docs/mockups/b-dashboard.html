@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup B - Dashboard - Accountable</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  .app { display: grid; grid-template-columns: 216px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--midnight); color: var(--sea-mist); padding: 24px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; padding: 0 10px 28px; color: #FFFFFF; }
+  .logo { width: 26px; height: 26px; border-radius: 7px; background: var(--sea-green); display: grid; place-items: center; font-weight: 700; color: var(--midnight); font-size: 14px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 10px; font-weight: 500; }
+  .nav-item.active { background: rgba(6, 214, 160, .16); color: #6EF0CB; font-weight: 600; }
+  main { padding: 28px 32px 32px; max-width: 1440px; }
+  .topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0; }
+  .topline .muted { margin-top: 2px; }
+  .hero { padding: 24px 28px; margin-bottom: 16px; }
+  .hero-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 24px; align-items: end; margin-bottom: 24px; }
+  .hero-label { color: var(--ink-muted); font-weight: 500; }
+  .hero-big { font-family: var(--mono); font-size: 44px; font-weight: 600; letter-spacing: -1px; line-height: 1.1; margin-top: 4px; }
+  .hero-big small { font-size: 14px; color: var(--ink-muted); margin-left: 6px; letter-spacing: 0; }
+  .hero-mid { font-family: var(--mono); font-size: 24px; font-weight: 600; margin-top: 4px; }
+  .hero-note { font-size: 13px; color: var(--ink-muted); }
+  .up { color: var(--sea-green-text); font-weight: 600; }
+  .down { color: var(--raspberry-text); font-weight: 600; }
+  .segments { display: flex; gap: 3px; height: 40px; }
+  .segment { border-radius: 6px; }
+  .segment-labels { display: flex; gap: 3px; margin-top: 10px; }
+  .segment-label { min-width: 0; }
+  .segment-label .name { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .segment-label .figures { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+  .segment-label .figures b { color: var(--ink); font-weight: 600; }
+  .won-note { margin-top: 18px; padding: 12px 16px; border-radius: 10px; background: var(--bg); display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .card { padding: 20px; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .card h2 { font-size: 16px; font-weight: 600; margin: 0; }
+  .legend { display: flex; gap: 14px; color: var(--ink-muted); font-size: 13px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .tabs { display: flex; gap: 6px; margin: 4px 0 8px; }
+  .tab { height: 30px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; background: var(--bg); color: var(--ink-muted); }
+  .tab.active { background: var(--midnight); color: #FFFFFF; }
+  .tab .count { font-family: var(--mono); font-size: 11px; }
+  .tab.overdue .count { background: var(--raspberry); color: #FFFFFF; border-radius: 999px; padding: 0 6px; }
+  .task { display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; }
+  .task + .task { border-top: 1px solid var(--line); }
+  .task-link { color: var(--cerulean-text); font-size: 13px; }
+  .task-date { font-family: var(--mono); font-size: 12px; }
+  .overdue-chip { display: inline-flex; align-items: center; gap: 4px; color: var(--raspberry-text); font-weight: 600; font-family: var(--mono); font-size: 12px; }
+  .feed-item { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 9px 0; }
+  .feed-icon { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink-muted); }
+  .feed-icon.stage { background: var(--midnight); color: #6EF0CB; }
+  .feed-meta { font-size: 13px; color: var(--ink-muted); }
+  .feed-meta a { color: var(--cerulean-text); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="wordmark"><span class="logo">A</span>Accountable</div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <div class="topline">
+      <div><h1>Dashboard</h1><div class="muted" id="today"></div></div>
+      <div style="display:flex;gap:10px"><div class="search-box" id="search"></div><a class="button button-primary" href="#">+ Add deal</a></div>
+    </div>
+
+    <section class="panel hero">
+      <div class="hero-top">
+        <div><div class="hero-label">Expected revenue from open deals</div><div class="hero-big"><span id="h-expected"></span><small>USD</small></div><div class="hero-note">From <span id="h-open"></span> of open pipeline across <span id="h-count"></span> deals</div></div>
+        <div><div class="hero-label">Won this month</div><div class="hero-mid">$296,450</div><div class="hero-note"><span class="down">-5.2%</span> on October</div></div>
+        <div><div class="hero-label">Deals won this month</div><div class="hero-mid">9</div><div class="hero-note">10 in October</div></div>
+        <div><div class="hero-label">Win rate, last 90 days</div><div class="hero-mid">75%</div><div class="hero-note">27 won, 9 lost</div></div>
+      </div>
+      <div class="segments" id="segments"></div>
+      <div class="segment-labels" id="segment-labels"></div>
+      <div class="won-note"><span><span class="stage-dot" style="background:var(--midnight);margin-right:8px;vertical-align:-1px"></span><b>Won, last 90 days:</b> <span class="mono">$883,850</span> from 27 deals</span><a href="#" style="color:var(--cerulean-text);font-weight:600">Open pipeline</a></div>
+    </section>
+
+    <section class="row">
+      <div class="panel card">
+        <div class="card-head"><h2>Revenue won per month</h2><span class="muted">Last 12 months</span></div>
+        <div id="line"></div>
+      </div>
+      <div class="panel card">
+        <div class="card-head"><h2>Deals won and lost</h2>
+          <div class="legend"><span><i style="background:#06D6A0"></i>Won</span><span><i style="background:#B5C5CA"></i>Lost</span></div>
+        </div>
+        <div id="bars"></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="panel card">
+        <div class="card-head"><h2>Follow-ups</h2><a class="muted" href="#">All follow-ups</a></div>
+        <div class="tabs">
+          <span class="tab active overdue">Overdue <span class="count">3</span></span>
+          <span class="tab">Today <span class="count">2</span></span>
+          <span class="tab">Next 7 days <span class="count">4</span></span>
+        </div>
+        <div id="tasks"></div>
+      </div>
+      <div class="panel card">
+        <div class="card-head"><h2>Recent activity</h2><span class="muted">Latest 10</span></div>
+        <div id="feed"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="shared/mockup.js"></script>
+<script>
+  renderNav(document.getElementById("nav"), "dashboard");
+  document.getElementById("search").innerHTML = icon("search", 16) + "Search";
+  document.getElementById("today").textContent = MOCK.today;
+  document.getElementById("h-expected").textContent = formatMoney(MOCK.openExpected);
+  document.getElementById("h-open").textContent = formatMoney(MOCK.openValue);
+  document.getElementById("h-count").textContent = MOCK.openCount;
+
+  document.getElementById("segments").innerHTML = MOCK.openStages.map((s) =>
+    `<div class="segment" style="flex:${s.value};background:${STAGE_COLORS[s.stage]}"></div>`).join("");
+  document.getElementById("segment-labels").innerHTML = MOCK.openStages.map((s) => `
+    <div class="segment-label" style="flex:${s.value}">
+      <div class="name">${s.stage}</div>
+      <div class="figures"><b>${formatMoney(s.value)}</b> · ${s.count} deals<br>exp. ${formatMoney((s.value * s.probability) / 100)}</div>
+    </div>`).join("");
+
+  document.getElementById("tasks").innerHTML = MOCK.followUps.filter((f) => f.group === "Overdue").concat(MOCK.followUps.filter((f) => f.group === "Today").slice(0, 1)).map((f) => `
+    <div class="task">
+      <span class="checkbox"></span>
+      <div><div style="font-weight:500">${f.text}</div><div class="task-link">${f.link}</div></div>
+      ${f.group === "Overdue" ? `<span class="overdue-chip">${icon("alert", 14)}${f.date}</span>` : `<span class="task-date muted">${f.date}</span>`}
+    </div>`).join("");
+
+  document.getElementById("feed").innerHTML = MOCK.activity.slice(0, 5).map((a) => `
+    <div class="feed-item">
+      <span class="feed-icon ${a.type === "stage" ? "stage" : ""}">${icon(a.type, 14)}</span>
+      <div><div>${a.text}</div><div class="feed-meta"><a href="#">${a.link}</a> · <span class="mono">${a.time}</span></div></div>
+    </div>`).join("");
+
+  renderLineChart(document.getElementById("line"), { height: 240 });
+  renderBarChart(document.getElementById("bars"), { height: 240 });
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Alternative instructions for cheap or free LLMs
 
-These instructions are based on the main instructions in [course/instructions/week2day5.md](../instructions/week2day5.md). They're more suitable if you're working with cheap or free models. You take the capstone through the same six stages and deploy it to Render, as in the lecture.
+These instructions are based on the main route. They're more suitable if you're working with cheap or free models. You take the capstone through the same six stages and deploy it to Render, as in the lecture.
 
 **What's different from the main instructions:**
 
@@ -43,7 +43,7 @@ Create docs/changes/pipeline/intent.md from my notes below, with five sections: 
 My notes: (your notes here)
 ```
 
-If you'd rather start from mine, it's in full at the end of these instructions, under "My intent in full", with the prompt that creates it.
+If you'd rather start from a ready-made intent, it's in full at the end of these instructions, under "A sample intent in full", with the prompt that creates it.
 
 Answer its questions, then:
 
@@ -171,9 +171,9 @@ git checkout main
 git checkout -b my-change
 ```
 
-## My intent in full
+## A sample intent in full
 
-Here's my intent, if you'd like to use it or compare it with yours. This prompt creates it, in place of the Plan prompt above.
+Here's a sample intent, if you'd like to use it or compare it with yours. This prompt creates it, in place of the Plan prompt above.
 
 ````
 Create docs/changes/pipeline/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.

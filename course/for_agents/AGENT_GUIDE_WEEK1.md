@@ -1,6 +1,6 @@
 # Week 1 guide for the coding agent: Ready for industry today
 
-This guide follows Ed's route. For a student on the route for cheap or free models (`course/cheap_llm_instructions/`), read "The route for cheap or free models" in `course/for_agents/AGENT_COURSE_GUIDE.md` first.
+This guide follows the main route. For a student on the route for cheap or free models (`course/cheap_llm_instructions/`), read "The route for cheap or free models" in `course/for_agents/AGENT_COURSE_GUIDE.md` first.
 
 ## Day 1: The AI SDLC
 
@@ -27,13 +27,13 @@ No repo work. The slides cover the course, how coding agents are changing the jo
 
 The slides also cover the context window: what fills it, `/context`, and what `/compact` does.
 
-**The handout.** Day 2 ends with a written lecture on Udemy: a PDF with a one-page reference for each coding agent. Each page covers installation, the common slash commands, the files and folders in the repo and the home folder, MCP servers and plugins, pro tips, and the IDE or app version. When the student wants a quick reference for their agent, point them to it.
+**The handout.** Day 2 ends with a written handout: a PDF with a one-page reference for each coding agent. Each page covers installation, the common slash commands, the files and folders in the repo and the home folder, MCP servers and plugins, pro tips, and the IDE or app version. When the student wants a quick reference for their agent, point them to it.
 
 **Watch out for:**
 
 - Claude Code ignores the project's settings until the folder has been trusted, and asks the student to approve a new server in `.mcp.json` the first time it starts. Accept both.
 - After the skill step, `docs/BRAND.md` is gone and the brand guidelines live in the skill. Use the skill for any UI work.
-- If the student skipped the setup, `git checkout week1day2-end` gets Ed's setup. Ed's branch has Claude Code's files; a student on another agent redoes the steps in their guide that add files for it, as section 11 of the guide lists. `docs/BRAND.md` is gone on Ed's branch, so for the brand skill copy `.claude/skills/brand/` to `.agents/skills/brand/` (Copilot and OpenCode read `.claude/skills/` as it is).
+- If the student skipped the setup, `git checkout week1day2-end` gets the reference setup. That branch has Claude Code's files; a student on another agent redoes the steps in their guide that add files for it, as section 11 of the guide lists. `docs/BRAND.md` is gone on that branch, so for the brand skill copy `.claude/skills/brand/` to `.agents/skills/brand/` (Copilot and OpenCode read `.claude/skills/` as it is).
 
 ## Day 3: Anthropic AI-SDLC
 
@@ -42,7 +42,7 @@ The student builds the MVP of Accountable, a sales CRM for one person, from the 
 - **Plan:** the agent interviews the student and updates `docs/intent.md` with their answers.
 - **Design:** the agent writes `docs/spec.md` and makes three mockups in `docs/mockups/`, and the student chooses one.
 - **Build:** the agent writes `docs/plan.md` in phases, the student questions it, and a fresh session builds the MVP from it.
-- **Test:** `npm test` runs every unit and end-to-end test, and the agent compares the app with the chosen mockup using Playwright. Then the student runs the checks and uses the app themselves. Once `npm test` works, Ed suggests an optional step: ask the agent to make it faster by running tests in parallel where possible. If the student wants this, give each end-to-end worker its own servers and database, and choose the number of workers from the machine's cores and memory, as `scripts/test-plan.mjs` and `scripts/test-servers.mjs` do on `week1day3-end`.
+- **Test:** `npm test` runs every unit and end-to-end test, and the agent compares the app with the chosen mockup using Playwright. Then the student runs the checks and uses the app themselves. Once `npm test` works, there's an optional step: ask the agent to make it faster by running tests in parallel where possible. If the student wants this, give each end-to-end worker its own servers and database, and choose the number of workers from the machine's cores and memory, as `scripts/test-plan.mjs` and `scripts/test-servers.mjs` do on `week1day3-end`.
 - **Deploy:** the student creates `docs/REVIEW.md` by hand from the policy in `course/instructions/week1day3.md`, a fresh session reviews the branch against it, the agent fixes the Important findings, and the student merges `mvp` into `main`.
 - **Maintain:** the student uses the app and adds ideas to `docs/STATUS.md`.
 - **Share:** the student copies the day's documents into a folder of their own in `community_contributions/` and opens a PR ("The day's documents" in `course/for_agents/AGENT_GIT_GUIDE.md`).
@@ -72,15 +72,15 @@ The student adds a harness to Accountable, then makes one change through all six
 
 **Watch out for:**
 
-- **Coverage:** Ed uses 80%, and reaching it is the longest step of the day. The student can lower the number in the prompt or leave coverage out. On a smaller plan, suggest a lower number.
+- **Coverage:** the reference build uses 80%, and reaching it is the longest step of the day. The student can lower the number in the prompt or leave coverage out. On a smaller plan, suggest a lower number.
 - **gitleaks:** the pre-commit hook refuses every commit if gitleaks isn't installed, and its message says how to install it. The check allows the git-ignored `.env`, where the student's own keys go from Day 5.
-- **CI is slow:** 15 to 20 minutes on Ed's build, because the end-to-end tests run one at a time on GitHub's small machine. A leaked secret fails sooner, because gitleaks runs as its own step before anything else is installed.
+- **CI is slow:** 15 to 20 minutes on the reference build, because the end-to-end tests run one at a time on GitHub's small machine. A leaked secret fails sooner, because gitleaks runs as its own step before anything else is installed.
 - **The browser in CI:** the end-to-end tests use the Google Chrome that GitHub's Ubuntu runner already has, because Chrome is the browser Accountable supports. Don't install Playwright's Chromium for them.
 - **CI fails at "Set up job":** GitHub couldn't find an action at the version the workflow names. `astral-sh/setup-uv` has published only exact versions since v8, so `@v10` fails. The CI prompt says so, but an agent can still miss it. Use the full version of its latest release, such as `@v10.3.3`. Leave out its `version` setting, so it installs the latest uv.
 - **CI fails but the student's machine passes:** GitHub runs Linux on a small machine, so some failures only show there. Read the error in the run, find the root cause, fix it on the branch and push again, without skipping or weakening the test.
 - **The fake key:** `npm run check` stays red until `make-it-fail` is deleted on both the student's machine and their fork, because gitleaks scans every branch.
 - **Hooks in other agents:** if the student's agent doesn't support a hook, it says so. The pre-commit hook and CI work with any agent.
-- **Starting from Ed's Day 3 version:** the student moves their `main` onto `week1day3-end` first, using the commands in the instructions. Branching from `week1day3-end` without moving `main` leads to conflicts at the merge.
+- **Starting from the reference Day 3 version:** the student moves their `main` onto `week1day3-end` first, using the commands in the instructions. Branching from `week1day3-end` without moving `main` leads to conflicts at the merge.
 
 ## Day 5: Subagents and Agent Teams
 
@@ -95,7 +95,7 @@ Then the agent makes CI quicker: `.github/workflows/ci.yml` runs `npm run check:
 
 **Part 2, sign-in, search and a user menu,** on a branch called `multi-user`. The student sets up Supabase by hand first: a free project, the session pooler's connection string, the project URL and publishable key, one user, and sign-ups turned off. They write the three lines of `.env` themselves and check them with `uv run course/check_supabase.py`. Then they connect the agent to Supabase's MCP server, read-only and limited to their project. Then the six stages, as on Day 4, with these differences: Design starts by splitting `docs/spec.md` into a short summary and one file per area in `docs/specs/`. Test ends with the agent checking the live database through the MCP server. Deploy uses the reviewer subagent, then an optional second review by Codex, merges into `main`, pushes `main` to the fork and sets up Render, which deploys each time CI passes on `main`.
 
-Ed builds the change with an agent team on camera as a demo. Students build it in one session.
+The lecture builds the change with an agent team as a demo. Students build it in one session.
 
 **Watch out for:**
 
@@ -126,4 +126,4 @@ Ed builds the change with an agent team on camera as a demo. Students build it i
 - **A second review with Codex:** optional, after `docs/IMPROVE.md`. The student runs `codex` in a second terminal window in the `accountable` folder and asks it to write its findings to `docs/INDEPENDENT_REVIEW.md` without changing anything else. Then you fix the Important findings in that file, and the student commits the fixes with the review. Codex takes several minutes and may run the tests itself, so it shouldn't run while another test run is going (the end-to-end tests use fixed ports).
 - **Render deploys the wrong branch:** a `branch:` line on the service in `render.yaml` overrides the branch chosen when the Blueprint is set up. Leave it out, so the service deploys the branch the student picks.
 - **Deploying elsewhere:** if the student would rather deploy somewhere other than Render, such as Fly.io or AWS Lambda, work with them to set that up instead. Any host needs the same things: the built app served with the API, the Supabase settings as environment variables, and a deploy from `main` that waits for CI to pass.
-- **Starting from Ed's Day 4 version:** the student moves their `main` onto `week1day4-end` first, using the commands in the instructions.
+- **Starting from the reference Day 4 version:** the student moves their `main` onto `week1day4-end` first, using the commands in the instructions.

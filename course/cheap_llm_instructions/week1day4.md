@@ -1,6 +1,6 @@
 # Alternative instructions for cheap or free LLMs
 
-These instructions are based on the main instructions in [course/instructions/week1day4.md](../instructions/week1day4.md). They're more suitable if you're working with cheap or free models. You build the same harness and add dark mode through the same six stages, with smaller steps and fewer checks.
+These instructions are based on the main route. They're more suitable if you're working with cheap or free models. You build the same harness and add dark mode through the same six stages, with smaller steps and fewer checks.
 
 **What's different from the main instructions:**
 
@@ -9,7 +9,7 @@ These instructions are based on the main instructions in [course/instructions/we
 - The git hook stays, and the hook for your coding agent is optional, since not every agent has hooks.
 - Dark mode has a shorter intent, and your agent builds it one phase at a time.
 - No screenshots.
-- You carry on from your own Day 3 build. My branches hold my full build, so stay on your own.
+- You carry on from your own Day 3 build.
 
 The tips in [week1day3.md](week1day3.md) still apply.
 

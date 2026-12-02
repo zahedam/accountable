@@ -1,6 +1,6 @@
 # Week 1 Day 2 with Claude Code
 
-Claude Code is Anthropic's coding agent, and it's the one I use on camera, in the VS Code terminal. This guide is the written version of what I do in the Week 1 Day 2 lesson, with one section per step.
+Claude Code is Anthropic's coding agent, and it's the one the lessons use, in the VS Code terminal. This guide is the written version of the Week 1 Day 2 lesson, with one section per step.
 
 The other guides in this folder cover the same steps in Codex, GitHub Copilot, Cursor, OpenCode, Pi and Antigravity CLI, with the same headings.
 
@@ -8,7 +8,7 @@ Run the commands in the VS Code terminal, in your `accountable` folder. On Windo
 
 ## The commands in each agent
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+These are the Claude Code commands used in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
 
 | What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
@@ -240,9 +240,3 @@ git commit -m "Day 2 setup"
 ```
 
 `.gitignore` keeps `.claude/settings.local.json` and `.env` out of the commit.
-
-To jump to my ending point instead, commit or stash your own changes and run:
-
-```bash
-git checkout week1day2-end
-```

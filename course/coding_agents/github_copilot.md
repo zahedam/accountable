@@ -1,6 +1,6 @@
 # Week 1 Day 2 with GitHub Copilot
 
-GitHub Copilot is GitHub's coding agent. It runs in VS Code's chat and as a command-line tool, Copilot CLI. In the lesson I use Claude Code; this guide covers the same day in Copilot CLI, run in the VS Code terminal, which is the closest match to the lesson.
+GitHub Copilot is GitHub's coding agent. It runs in VS Code's chat and as a command-line tool, Copilot CLI. The lessons use Claude Code; this guide covers the same day in Copilot CLI, run in the VS Code terminal, which is the closest match to the lesson.
 
 Copilot Chat in VS Code reads most of the same project files (`AGENTS.md`, `.agents/skills/` and a root `.mcp.json`). Where it differs, there's a note.
 
@@ -8,7 +8,7 @@ Run the commands in the VS Code terminal, in your `accountable` folder. On Windo
 
 ## The commands in each agent
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+These are the Claude Code commands used in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
 
 | What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
@@ -189,7 +189,7 @@ You don't need to install one today.
 
 ## 10. A plugin
 
-Copilot CLI can install Claude Code plugins from a marketplace. Add Anthropic's marketplace and install the same plugin I use:
+Copilot CLI can install Claude Code plugins from a marketplace. Add Anthropic's marketplace and install the same plugin:
 
 ```bash
 copilot plugin marketplace add anthropics/claude-plugins-official
@@ -241,11 +241,3 @@ git commit -m "Day 2 setup"
 ```
 
 `.gitignore` keeps `.env` out of the commit.
-
-To jump to my ending point instead, commit or stash your own changes and run:
-
-```bash
-git checkout week1day2-end
-```
-
-My branch has Claude Code's setup. Copilot reads its `.mcp.json` and the brand skill in `.claude/skills/`, so both work as they are. Plugins are installed on your machine, so if you skipped step 10, do it now.

@@ -1,6 +1,6 @@
 # Alternative instructions for cheap or free LLMs
 
-These instructions are the same as the main instructions in [course/instructions/week2day1.md](../instructions/week2day1.md). Nothing changes on this route, because the demo uses git alone, with no coding agent.
+These instructions are the same as on the main route. Nothing changes on this route, because the demo uses git alone, with no coding agent.
 
 # Week 2 Day 1 instructions
 
