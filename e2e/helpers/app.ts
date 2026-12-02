@@ -64,6 +64,16 @@ function startDetached(command: string, args: string[], options: { cwd: string; 
   return child.pid;
 }
 
+/** True if something answers at `url` within a second. */
+export async function isAnswering(url: string): Promise<boolean> {
+  try {
+    await fetch(url, { signal: AbortSignal.timeout(1_000) });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function waitForUrl(url: string, timeoutMs = 60_000): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {

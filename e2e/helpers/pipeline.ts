@@ -5,16 +5,21 @@ export function column(page: Page, stage: string): Locator {
   return page.getByTestId(`column-${stage}`);
 }
 
+/** A card by its deal's full name (the card shows a shorter title; the full name is its title attribute). */
 export function card(page: Page, name: string): Locator {
-  return page.getByTestId("deal-card").filter({ has: page.locator(".deal-name", { hasText: new RegExp(`^${escape(name)}$`) }) });
+  return page.getByTestId("deal-card").filter({ has: page.locator(".deal-name").and(page.getByTitle(name, { exact: true })) });
 }
 
-function escape(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
+/** Full deal names of the cards shown in a column, top to bottom. */
 export async function columnOrder(page: Page, stage: string): Promise<string[]> {
-  return column(page, stage).locator('[data-testid="deal-card"] .deal-name').allInnerTexts();
+  return column(page, stage)
+    .locator('[data-testid="deal-card"] .deal-name')
+    .evaluateAll((elements) => elements.map((element) => element.getAttribute("title") ?? ""));
+}
+
+/** The number of deals in a column, from its header (a column shows only its first few cards). */
+export async function columnCount(page: Page, stage: string): Promise<number> {
+  return Number(await column(page, stage).getByTestId("column-count").innerText());
 }
 
 export async function waitForBoard(page: Page): Promise<void> {

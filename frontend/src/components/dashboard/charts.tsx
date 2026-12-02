@@ -70,11 +70,20 @@ function ChartTable({ caption, rows, columns }: { caption: string; rows: MonthRe
   );
 }
 
+/** Round steps for the money axis ($100k, $250k, ...), four of them, covering the largest value. */
+export function moneyAxisTicks(largestCents: number): number[] {
+  const roughStep = Math.max(largestCents, 1) / 4;
+  const magnitude = 10 ** Math.floor(Math.log10(roughStep));
+  const step = [1, 2, 2.5, 5, 10].map((factor) => factor * magnitude).find((candidate) => candidate >= roughStep)!;
+  return [0, 1, 2, 3, 4].map((index) => index * step);
+}
+
 /** Revenue won per month, last 12 months: Sea Green line with the dashboard's one soft area fill. */
 export function RevenueLineChart({ months }: { months: MonthResult[] }) {
   const lastIndex = months.length - 1;
   // Put the latest figure where the line isn't: below the point when the line comes down into it.
   const falling = lastIndex > 0 && months[lastIndex - 1].revenue_won_cents > months[lastIndex].revenue_won_cents;
+  const ticks = moneyAxisTicks(Math.max(...months.map((month) => month.revenue_won_cents)));
   return (
     <div className="chart" data-testid="revenue-chart">
       <ResponsiveContainer width="100%" height={260}>
@@ -87,7 +96,15 @@ export function RevenueLineChart({ months }: { months: MonthResult[] }) {
           </defs>
           <CartesianGrid vertical={false} stroke={GRID_COLOR} />
           <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} axisLine={false} />
-          <YAxis tickFormatter={(value: number) => formatMoneyShort(value)} tick={AXIS_TICK} tickLine={false} axisLine={false} width={52} />
+          <YAxis
+            ticks={ticks}
+            domain={[0, ticks[ticks.length - 1]]}
+            tickFormatter={(value: number) => formatMoneyShort(value)}
+            tick={AXIS_TICK}
+            tickLine={false}
+            axisLine={false}
+            width={52}
+          />
           <Tooltip content={ChartTooltip} cursor={{ stroke: "var(--sea-mist)", strokeWidth: 1 }} />
           <Area
             type="linear"
@@ -96,7 +113,13 @@ export function RevenueLineChart({ months }: { months: MonthResult[] }) {
             stroke={WON_COLOR}
             strokeWidth={2}
             fill="url(#revenue-fill)"
-            dot={false}
+            dot={(props: { cx?: number; cy?: number; index?: number }) =>
+              props.index === lastIndex ? (
+                <circle key="last" cx={props.cx} cy={props.cy} r={5} fill={WON_COLOR} stroke="#ffffff" strokeWidth={2} />
+              ) : (
+                <g key={props.index} />
+              )
+            }
             activeDot={{ r: 5, stroke: "#ffffff", strokeWidth: 2 }}
             isAnimationActive={false}
           >
@@ -127,7 +150,7 @@ export function RevenueLineChart({ months }: { months: MonthResult[] }) {
 export function WonLostBarChart({ months }: { months: MonthResult[] }) {
   return (
     <div className="chart" data-testid="won-lost-chart">
-      <ResponsiveContainer width="100%" height={260}>
+      <ResponsiveContainer width="100%" height={380}>
         <BarChart data={months} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barGap={2} barCategoryGap="28%">
           <CartesianGrid vertical={false} stroke={GRID_COLOR} />
           <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} axisLine={false} />

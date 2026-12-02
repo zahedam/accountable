@@ -87,6 +87,16 @@ export function replaceDeal(columns: PipelineColumn[], saved: Deal): PipelineCol
   );
 }
 
+/** The card's title: the deal name without its organization in front, as in mockup A ("Acme - 50 seat licence" -> "50 seat licence"). */
+export function cardTitle(deal: Pick<Deal, "name" | "organization_name">): string {
+  const prefix = deal.organization_name ? `${deal.organization_name} - ` : "";
+  if (prefix && deal.name.startsWith(prefix) && deal.name.length > prefix.length) {
+    const rest = deal.name.slice(prefix.length);
+    return rest.charAt(0).toUpperCase() + rest.slice(1);
+  }
+  return deal.name;
+}
+
 /** Cards whose name or organization contains the search text. */
 export function matchesSearch(deal: Deal, query: string): boolean {
   const text = query.trim().toLowerCase();
