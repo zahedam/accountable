@@ -4,9 +4,19 @@ SIDENOTE: For help with the course, read `course/for_agents/`
 
 ## Where to find things
 
-- `docs/intent.md`: what we're building
+- `docs/spec.md`: read this first. It describes the whole product as it stands today.
 - `docs/TECH_STACK.md`: the stack
 - `docs/STATUS.md`: what's done so far
+- `docs/REVIEW.md`: what to check when reviewing code
+
+## Changes
+
+Each change has its own folder, `docs/changes/<branch name>/`, named after the git branch it is built on. It holds:
+
+- `intent.md`: what the change is for and what it should achieve
+- `plan.md`: how the change will be built and proved
+
+Read only the current change's folder, the one matching the branch you're on. Other folders are history: they describe past changes and may no longer match the product, so don't read them for guidance. `docs/spec.md` is the authority on how the product works; when a change is done, update `docs/spec.md` so it describes the product with the change in it.
 
 ## Testing
 
